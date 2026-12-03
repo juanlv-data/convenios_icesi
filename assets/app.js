@@ -297,7 +297,7 @@ function pintarFicha(amb){
 }
 function pintarAmbito(amb){
  const lista=filtrar({amb});
- kpis("#k-"+amb,lista,amb==="nacional"?"ciudades":"países",[...agrupar(amb,lista).keys()].filter(Boolean).length);
+ kpis("#k-"+amb,lista,amb==="nacional"?"ciudades":"países",[...agrupar(amb,lista).keys()].filter(k=>k&&k!=="nacional").length);
  actualizarMapa(amb);pintarLinea(amb);pintarFicha(amb);
 }
 
@@ -384,7 +384,7 @@ function pintarAvisos(){
   const vari=[...raw].filter(([,v])=>v.size>1).map(([,v])=>[...v].join(" = "));
   if(vari.length)extra.push(`Variantes de nombre de país unificadas: ${vari.join("; ")}`);
   if(np.length){extra.unshift(`Países que no empatan con el mapa: ${np.join(", ")}`);console.warn("[Convenios] Países sin geometría:",np)}
-  nc=[...new Set(DATA_ALL.filter(d=>d.ambito==="nacional").flatMap(d=>claves("nacional",d)).filter(c=>!CIUDADES[c.k]).map(c=>c.n))];
+  nc=[...new Set(DATA_ALL.filter(d=>d.ambito==="nacional").flatMap(d=>claves("nacional",d)).filter(c=>c.k!=="nacional"&&!CIUDADES[c.k]).map(c=>c.n))];
   if(nc.length){extra.unshift(`Ciudades sin coordenadas (no se dibujan en el mapa, sí cuentan en la ficha): ${nc.join(", ")}`);console.warn("[Convenios] Ciudades sin coordenadas:",nc)}}
  const lista=[...extra,...[...avisos].map(([k,v])=>`${k}: ${nf.format(v.length)} registro${v.length===1?"":"s"}${v.length?` (p. ej. ${[...new Set(v)].slice(0,4).join(", ")})`:""}`)];
  [...avisos].forEach(([k,v])=>console.warn("[Convenios]",k,v.length));

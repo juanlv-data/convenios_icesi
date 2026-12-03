@@ -25,6 +25,14 @@ def marca(v, fila, col):
     return "0"
 
 
+def ciudad(v, pais):
+    """«Todas» o N/A en la ciudad indican alcance nacional en el país del registro."""
+    s = v.strip().lower()
+    if s == "todas" or (s == "n/a" and pais.strip().lower() not in ("", "n/a")):
+        return "Nacional"
+    return v
+
+
 def convertir(filas):
     textos, indice, salida = [], {}, []
 
@@ -42,7 +50,7 @@ def convertir(filas):
         c = (c + [""] * N_COL)[:N_COL]
         if any("|" in x for x in c[6:17]):
             sys.exit(f"Fila {n}: el carácter | no se admite en las columnas 7 a 17")
-        salida.append([c[0], c[1], t(c[2]), t(c[3]), t(c[4]), t(c[5]), "|".join(c[6:17]),
+        salida.append([c[0], c[1], t(c[2]), t(c[3]), t(ciudad(c[4], c[3])), t(c[5]), "|".join(c[6:17]),
                        c[17], c[18], t(c[19]), c[20], c[21],
                        "".join(marca(c[i], n, i + 1) for i in MARCAS), t(c[39])])
     return {"t": textos, "r": salida}
